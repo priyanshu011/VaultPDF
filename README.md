@@ -1,6 +1,16 @@
 # VaultPDF — Offline Material 3 PDF Merger
 
+[![CI & Build](https://github.com/priyanshu011/VaultPDF/actions/workflows/ci-build.yml/badge.svg)](https://github.com/priyanshu011/VaultPDF/actions/workflows/ci-build.yml)
+[![Download Windows Build](https://img.shields.io/badge/Download-Windows%20Build%20(Artifact)-4355B9?logo=windows&logoColor=white)](https://github.com/priyanshu011/VaultPDF/actions/workflows/ci-build.yml?query=branch%3Amain+is%3Asuccess)
+[![Latest Release](https://img.shields.io/github/v/release/priyanshu011/VaultPDF?label=Release&color=006A66)](https://github.com/priyanshu011/VaultPDF/releases/latest)
+[![Offline First](https://img.shields.io/badge/Privacy-100%25%20Offline-006A66)](#privacy-guarantees)
+
 **VaultPDF** is a 100% offline, privacy-first Windows desktop application for merging multiple PDFs and images into one unified PDF without uploading personal files to any online service.
+
+## Download Prebuilt Windows App
+
+- **From CI Artifacts**: Click the **Download Windows Build (Artifact)** badge above, open the latest green run on `main`, and download **`VaultPDF-windows-x64`** under *Artifacts*.
+- **From Releases**: Pushing a version tag (e.g. `v1.0.0`) automatically publishes `VaultPDF-windows-x64.zip` to [Releases](https://github.com/priyanshu011/VaultPDF/releases).
 
 ## Privacy Guarantees
 

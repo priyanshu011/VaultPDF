@@ -1,0 +1,113 @@
+name: CI & Windows Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Run Tests (Windows)
+    runs-on: windows-latest
+    env:
+      QT_QPA_PLATFORM: offscreen
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip setuptools
+          pip install -r requirements.txt
+          pip install --no-build-isolation --no-deps -e .
+
+      - name: Run pytest suite
+        run: python -m pytest -v
+
+  build-windows:
+    name: Build Windows Executable
+    runs-on: windows-latest
+    needs: test
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip setuptools
+          pip install -r requirements.txt pyinstaller
+          pip install --no-build-isolation --no-deps -e .
+
+      - name: Ensure application icon exists
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "assets\vaultpdf.ico")) {
+            python scripts/generate_icon.py
+          }
+
+      - name: Build standalone app with PyInstaller
+        shell: pwsh
+        run: |
+          python -m PyInstaller `
+            --noconfirm `
+            --clean `
+            --onedir `
+            --windowed `
+            --name "VaultPDF" `
+            --icon "assets\vaultpdf.ico" `
+            --paths "src" `
+            --add-data "assets\vaultpdf.ico;assets" `
+            src\vaultpdf\__main__.py
+
+      - name: Package Windows build artifact
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "dist\VaultPDF\*" -DestinationPath "VaultPDF-windows-x64.zip" -Force
+
+      - name: Upload Windows build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VaultPDF-windows-x64
+          path: VaultPDF-windows-x64.zip
+          retention-days: 30
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    runs-on: windows-latest
+    needs: build-windows
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download Windows build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: VaultPDF-windows-x64
+
+      - name: Create or update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: VaultPDF-windows-x64.zip
+          generate_release_notes: true
