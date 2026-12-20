@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system" data-palette="indigo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self';"
+  />
+  <meta
+    name="description"
+    content="VaultPDF Web — 100% client-side, privacy-first Material 3 PDF & image merger. Your files never leave your browser."
+  />
+  <title>VaultPDF — 100% Client-Side Offline PDF Merger</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Material 3 App Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+        </div>
+        <h1>VaultPDF</h1>
+        <span class="privacy-badge">100% In-Browser • Zero Uploads</span>
+      </div>
+
+      <div class="top-actions">
+        <button id="undoBtn" class="icon-btn" title="Undo (Ctrl+Z)" disabled aria-label="Undo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 14L4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+          </svg>
+        </button>
+        <button id="redoBtn" class="icon-btn" title="Redo (Ctrl+Y)" disabled aria-label="Redo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 14l5-5-5-5" /><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" />
+          </svg>
+        </button>
+
+        <button id="addFilesBtn" class="m3-btn m3-btn-tonal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          Add Files
+        </button>
+        <button id="clearBtn" class="m3-btn m3-btn-text" disabled>Clear</button>
+
+        <div class="divider-v" aria-hidden="true"></div>
+
+        <div class="palette-picker">
+          <button id="paletteBtn" class="m3-btn m3-btn-outlined" aria-haspopup="menu" aria-expanded="false">
+            <span class="swatch-dot" id="currentSwatch"></span>
+            Palette
+          </button>
+          <div id="paletteMenu" class="menu-popover hidden" role="menu">
+            <button role="menuitem" data-palette="indigo"><span class="swatch-dot" style="background:#4355B9"></span>Indigo</button>
+            <button role="menuitem" data-palette="teal"><span class="swatch-dot" style="background:#006A66"></span>Teal</button>
+            <button role="menuitem" data-palette="violet"><span class="swatch-dot" style="background:#6750A4"></span>Violet</button>
+            <button role="menuitem" data-palette="coral"><span class="swatch-dot" style="background:#9C4233"></span>Coral</button>
+          </div>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Theme mode">
+          <button data-theme-choice="system" class="active">Auto</button>
+          <button data-theme-choice="light">Light</button>
+          <button data-theme-choice="dark">Dark</button>
+        </div>
+
+        <button id="privacyInfoBtn" class="icon-btn tonal" title="Privacy & Architecture Details" aria-label="Privacy details">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hidden file input -->
+    <input
+      id="fileInput"
+      type="file"
+      multiple
+      accept=".pdf,application/pdf,.png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
+      hidden
+    />
+
+    <!-- Three-column Material 3 Workspace -->
+    <main class="workspace">
+      <!-- Left Source Rail -->
+      <aside class="side-rail">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2>Documents</h2>
+            <span id="docCountChip" class="tonal-badge">0</span>
+          </div>
+          <button id="railAddBtn" class="icon-btn tonal" title="Add PDFs or Images" aria-label="Add documents">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="sourceList" class="source-list">
+          <p class="empty-hint">
+            Added PDFs and images appear here.<br /><br />
+            Filter page ranges (e.g. <code>1-3, 5</code>) or reorder whole documents anytime.
+          </p>
+        </div>
+      </aside>
+
+      <!-- Center Visual Organizer Canvas -->
+      <section class="canvas-pane" id="canvasPane">
+        <div class="canvas-toolbar">
+          <div class="canvas-title-group">
+            <h2>Visual Page Organizer</h2>
+            <span id="pageCountChip" class="tonal-badge">0 pages</span>
+            <span class="muted-text hide-sm">Drag cards to reorder • Double-click to preview</span>
+          </div>
+          <div class="zoom-control">
+            <label for="zoomSlider" class="muted-text">Zoom</label>
+            <input id="zoomSlider" type="range" min="150" max="260" value="188" />
+          </div>
+        </div>
+
+        <!-- Empty Hero Dropzone -->
+        <div id="dropzoneHero" class="dropzone-hero">
+          <div class="hero-emblem" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <h3>Drop PDFs or Images Here</h3>
+          <p class="hero-sub">
+            Everything runs <strong>100% inside your browser RAM</strong> using self-contained
+            <code>pdf-lib</code> and <code>pdf.js</code>.<br />
+            Zero server uploads, zero external CDN requests—works even after disconnecting Wi-Fi.
+          </p>
+          <button id="heroAddBtn" class="m3-btn m3-btn-filled m3-btn-lg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Add PDFs or Images
+          </button>
+          <div class="hero-pills">
+            <span class="privacy-badge">Zero Server Uploads</span>
+            <span class="privacy-badge">Self-Contained CSP</span>
+            <span class="privacy-badge">Metadata Scrubbing</span>
+          </div>
+        </div>
+
+        <!-- Active Page Grid -->
+        <div id="pageGrid" class="page-grid hidden" role="list" aria-label="Page organizer grid"></div>
+
+        <!-- Floating Material 3 Snackbar -->
+        <div id="snackbar" class="snackbar hidden" role="status" aria-live="polite">
+          <span id="snackbarText"></span>
+          <button id="snackbarClose" type="button">Dismiss</button>
+        </div>
+      </section>
+
+      <!-- Right Privacy & Export Sheet -->
+      <aside class="export-sheet">
+        <h2>Privacy &amp; Export</h2>
+
+        <div class="m3-card">
+          <div class="switch-row">
+            <div>
+              <div class="setting-title">Strip Hidden Metadata</div>
+              <div class="muted-text">Clears Title, Author, Creator, dates &amp; keywords</div>
+            </div>
+            <label class="m3-switch">
+              <input id="stripMetadataToggle" type="checkbox" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-note">
+            Need <strong>AES-256 encryption</strong> or unlocking password-protected PDFs?
+            <a href="https://github.com/priyanshu011/VaultPDF/releases/latest" target="_blank" rel="noopener noreferrer">
+              Download the Windows Desktop App
+            </a>
+          </div>
+        </div>
+
+        <div class="m3-card">
+          <div class="setting-title">Image Page Sizing</div>
+          <p class="muted-text">Controls how PNG, JPG, and WebP images fit inside the merged PDF.</p>
+          <select id="imageFitSelect" class="m3-select">
+            <option value="fit_a4">Fit to A4</option>
+            <option value="fit_letter">Fit to US Letter</option>
+            <option value="match_first_pdf">Match First PDF</option>
+            <option value="original_size">Original Image Size</option>
+          </select>
+        </div>
+
+        <div class="export-spacer"></div>
+
+        <div class="m3-elevated-card">
+          <div id="exportSummary" class="export-summary">0 pages from 0 files</div>
+          <div class="muted-text">Merged in browser RAM • Zero network calls</div>
+          <div id="progressWrap" class="progress-wrap hidden">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+          <button id="mergeBtn" class="m3-btn m3-btn-filled m3-btn-lg full-width" disabled>
+            Merge &amp; Download PDF
+          </button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Lightbox Preview Modal -->
+  <div id="previewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Page preview">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <span id="previewTitle" class="setting-title">Preview</span>
+        <div class="modal-actions">
+          <button id="previewRotL" class="icon-btn tonal" title="Rotate left">↺</button>
+          <button id="previewRotR" class="icon-btn tonal" title="Rotate right">↻</button>
+          <button id="previewPrev" class="icon-btn tonal" title="Previous page">‹</button>
+          <button id="previewNext" class="icon-btn tonal" title="Next page">›</button>
+          <button id="previewClose" class="m3-btn m3-btn-filled">Close</button>
+        </div>
+      </div>
+      <div class="preview-stage">
+        <img id="previewImg" alt="Full page preview" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Info Modal -->
+  <div id="privacyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Privacy details">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="setting-title">100% Client-Side Privacy Guarantee</span>
+        <button id="privacyClose" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <ul class="privacy-list">
+        <li><strong>Zero Uploads:</strong> This page is a static site served from GitHub Pages. PDFs and images are processed strictly inside your browser memory using <code>pdf-lib</code> and <code>pdf.js</code>.</li>
+        <li><strong>Zero External Requests:</strong> All libraries are self-hosted right in <code>vendor/</code> with a strict Content Security Policy (<code>connect-src 'self'</code>).</li>
+        <li><strong>Zero History:</strong> Only your theme mode and color palette are stored in <code>localStorage</code>. No filenames, bytes, or thumbnails are ever persisted.</li>
+        <li><strong>Desktop Edition:</strong> For AES-256 encrypted input/output PDFs and auto-bookmarks, use the <a href="https://github.com/priyanshu011/VaultPDF/releases/latest" target="_blank" rel="noopener noreferrer">VaultPDF Windows app</a>.</li>
+      </ul>
+      <div class="modal-footer">
+        <button id="privacyOk" class="m3-btn m3-btn-filled">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script src="vendor/pdf.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

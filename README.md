@@ -1,11 +1,18 @@
 # VaultPDF — Offline Material 3 PDF Merger
 
 [![CI & Build](https://github.com/priyanshu011/VaultPDF/actions/workflows/ci-build.yml/badge.svg)](https://github.com/priyanshu011/VaultPDF/actions/workflows/ci-build.yml)
+[![Try Online](https://img.shields.io/badge/Try%20Online-GitHub%20Pages-6750A4?logo=githubpages&logoColor=white)](https://priyanshu011.github.io/VaultPDF/)
 [![Download Windows Build](https://img.shields.io/badge/Download-Windows%20Build%20(Artifact)-4355B9?logo=windows&logoColor=white)](https://github.com/priyanshu011/VaultPDF/actions/workflows/ci-build.yml?query=branch%3Amain+is%3Asuccess)
 [![Latest Release](https://img.shields.io/github/v/release/priyanshu011/VaultPDF?label=Release&color=006A66)](https://github.com/priyanshu011/VaultPDF/releases/latest)
 [![Offline First](https://img.shields.io/badge/Privacy-100%25%20Offline-006A66)](#privacy-guarantees)
 
-**VaultPDF** is a 100% offline, privacy-first Windows desktop application for merging multiple PDFs and images into one unified PDF without uploading personal files to any online service.
+**VaultPDF** is a 100% offline, privacy-first Material 3 PDF & image merger—available both as a **zero-upload browser app** and as a **standalone Windows desktop app**.
+
+## Use Online (No Install)
+
+- **Live Web App**: Open **[https://priyanshu011.github.io/VaultPDF/](https://priyanshu011.github.io/VaultPDF/)**
+- Runs 100% in your browser RAM with self-hosted `pdf-lib` and `pdf.js` (`connect-src 'self'`, zero uploads, works even offline after loading).
+- Supports drag-and-drop PDFs/images (`PNG`, `JPG`, `WebP`), visual reordering, page-range filtering, rotation, preview lightbox, metadata scrubbing, and Material 3 themes. *(For AES-256 encrypted input/output PDFs and auto-bookmarks, use the Windows Desktop App below.)*
 
 ## Download Prebuilt Windows App
 
