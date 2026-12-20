@@ -1,0 +1,26 @@
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Test & coverage caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS & editor files
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.log
+*.tmp

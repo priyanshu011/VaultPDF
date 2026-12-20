@@ -1,0 +1,46 @@
+# VaultPDF — Offline Material 3 PDF Merger
+
+**VaultPDF** is a 100% offline, privacy-first Windows desktop application for merging multiple PDFs and images into one unified PDF without uploading personal files to any online service.
+
+## Privacy Guarantees
+
+- **100% Offline & Pure Native**: Built with `PySide6`, `pypdf`, `pypdfium2`, and `Pillow`—no web server, no browser engine, and zero network calls.
+- **Zero-Trace Storage**: Never saves recent file paths, filenames, passwords, or thumbnail caches to disk. Only your UI theme mode and color palette preference are saved at `%LOCALAPPDATA%\VaultPDF\preferences.json`.
+- **In-Memory Processing**: Page thumbnails, encrypted PDF unlocks, image-to-PDF conversions, metadata sanitization, and merging all happen in RAM before writing directly to your chosen output PDF.
+
+## Features
+
+- **Visual Page Organizer**: Drag-and-drop PDFs (`*.pdf`) and images (`PNG`, `JPG`, `WebP`, `TIFF`), reorder whole documents or individual pages, rotate (`90°` left/right), delete pages, and undo/redo edits (`Ctrl+Z` / `Ctrl+Y`).
+- **Per-File Page Ranges**: Filter pages cleanly with expressions such as `all`, `1-3, 5`, or reversed ranges like `4-2`.
+- **Encrypted Input Support**: Prompts in memory to unlock password-protected PDFs before merging.
+- **Full Output Security**:
+  - Toggleable hidden metadata stripping (`/Info` dictionary and XMP metadata stream)
+  - Optional `AES-256` password encryption on the merged output PDF
+  - Optional automatic PDF outline bookmarks per source file
+  - Configurable image page sizing (`Fit to A4`, `Fit to US Letter`, `Match First PDF`, `Original DPI`)
+- **Material 3 Design System**: System-synced Light/Dark/System themes with 4 switchable tonal palettes (`Indigo`, `Teal`, `Violet`, `Coral`).
+
+## Keyboard Shortcuts
+
+- `Ctrl+O`: Add PDFs or images
+- `Ctrl+S`: Merge & Save PDF
+- `Ctrl+Z` / `Ctrl+Y`: Undo / Redo organizer changes
+- `R` / `Shift+R`: Rotate selected page clockwise / counter-clockwise
+- `Delete`: Remove selected page
+- `Space` / `Enter`: Open full-size page preview
+
+## Launching & Testing
+
+```powershell
+# Launch silently via the local virtual environment
+.\launch_vaultpdf.pyw
+
+# Or run directly via Python module
+.\.venv\Scripts\python.exe -m vaultpdf
+
+# Run automated tests
+.\.venv\Scripts\python.exe -m pytest -v
+
+# Optional: build standalone Windows executable into dist\VaultPDF\
+.\scripts\build_exe.ps1
+```
