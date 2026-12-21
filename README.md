@@ -3,6 +3,9 @@
 [![CI & Build](https://github.com/priyanshu011/VaultPDF/actions/workflows/ci-build.yml/badge.svg)](https://github.com/priyanshu011/VaultPDF/actions/workflows/ci-build.yml)
 [![Try Online](https://img.shields.io/badge/Try%20Online-GitHub%20Pages-6750A4?logo=githubpages&logoColor=white)](https://priyanshu011.github.io/VaultPDF/)
 [![Download Windows Build](https://img.shields.io/badge/Download-Windows%20Build%20(Artifact)-4355B9?logo=windows&logoColor=white)](https://github.com/priyanshu011/VaultPDF/actions/workflows/ci-build.yml?query=branch%3Amain+is%3Asuccess)
+[![Downloads](https://img.shields.io/github/downloads/priyanshu011/VaultPDF/total?label=Downloads&color=4355B9&logo=github)](https://github.com/priyanshu011/VaultPDF/releases)
+[![Web Visits](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fabacus.jasoncameron.dev%2Fget%2Fpriyanshu011-vaultpdf%2Fvisits&query=%24.value&label=Web%20Visits&color=6750A4)](https://priyanshu011.github.io/VaultPDF/)
+[![PDFs Merged](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fabacus.jasoncameron.dev%2Fget%2Fpriyanshu011-vaultpdf%2Fmerges&query=%24.value&label=PDFs%20Merged&color=006A66)](https://priyanshu011.github.io/VaultPDF/)
 [![Latest Release](https://img.shields.io/github/v/release/priyanshu011/VaultPDF?label=Release&color=006A66)](https://github.com/priyanshu011/VaultPDF/releases/latest)
 [![Offline First](https://img.shields.io/badge/Privacy-100%25%20Offline-006A66)](#privacy-guarantees)
 
@@ -11,7 +14,7 @@
 ## Use Online (No Install)
 
 - **Live Web App**: Open **[https://priyanshu011.github.io/VaultPDF/](https://priyanshu011.github.io/VaultPDF/)**
-- Runs 100% in your browser RAM with self-hosted `pdf-lib` and `pdf.js` (`connect-src 'self'`, zero uploads, works even offline after loading).
+- Runs 100% in your browser RAM with self-hosted `pdf-lib` and `pdf.js` (zero file uploads, works even offline after loading; sends only anonymous `+1` visit/merge counter pings with no cookies or document data).
 - Supports drag-and-drop PDFs/images (`PNG`, `JPG`, `WebP`), visual reordering, page-range filtering, rotation, preview lightbox, metadata scrubbing, and Material 3 themes. *(For AES-256 encrypted input/output PDFs and auto-bookmarks, use the Windows Desktop App below.)*
 
 ## Download Prebuilt Windows App

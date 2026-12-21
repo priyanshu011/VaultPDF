@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self';"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' https://abacus.jasoncameron.dev;"
   />
   <meta
     name="description"
@@ -203,7 +203,12 @@
 
         <div class="m3-elevated-card">
           <div id="exportSummary" class="export-summary">0 pages from 0 files</div>
-          <div class="muted-text">Merged in browser RAM • Zero network calls</div>
+          <div class="muted-text">Merged in browser RAM • Zero file uploads</div>
+          <div class="usage-strip" aria-label="Anonymous usage counters">
+            <span>Visits: <strong id="usageVisits">—</strong></span>
+            <span class="usage-dot">•</span>
+            <span>Merges: <strong id="usageMerges">—</strong></span>
+          </div>
           <div id="progressWrap" class="progress-wrap hidden">
             <div id="progressBar" class="progress-bar"></div>
           </div>
@@ -243,7 +248,7 @@
       </div>
       <ul class="privacy-list">
         <li><strong>Zero Uploads:</strong> This page is a static site served from GitHub Pages. PDFs and images are processed strictly inside your browser memory using <code>pdf-lib</code> and <code>pdf.js</code>.</li>
-        <li><strong>Zero External Requests:</strong> All libraries are self-hosted right in <code>vendor/</code> with a strict Content Security Policy (<code>connect-src 'self'</code>).</li>
+        <li><strong>Anonymous Counter Only:</strong> Opening this page or completing a merge sends a single anonymous <code>+1</code> ping to <code>abacus.jasoncameron.dev</code> (strictly allowed by CSP <code>connect-src</code>). No cookies, filenames, page counts, or PDF bytes are ever transmitted.</li>
         <li><strong>Zero History:</strong> Only your theme mode and color palette are stored in <code>localStorage</code>. No filenames, bytes, or thumbnails are ever persisted.</li>
         <li><strong>Desktop Edition:</strong> For AES-256 encrypted input/output PDFs and auto-bookmarks, use the <a href="https://github.com/priyanshu011/VaultPDF/releases/latest" target="_blank" rel="noopener noreferrer">VaultPDF Windows app</a>.</li>
       </ul>

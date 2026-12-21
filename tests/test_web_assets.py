@@ -27,15 +27,19 @@ def test_index_has_no_external_cdn_scripts_or_styles() -> None:
     assert not re.search(r'<script[^>]+src=["\']https?://', html, re.IGNORECASE)
     assert not re.search(r'<link[^>]+rel=["\']stylesheet["\'][^>]+href=["\']https?://', html, re.IGNORECASE)
     assert "Content-Security-Policy" in html
-    assert "connect-src 'self'" in html
+    assert "connect-src 'self' https://abacus.jasoncameron.dev;" in html
     assert 'src="vendor/pdf-lib.min.js"' in html
     assert 'src="vendor/pdf.min.js"' in html
     assert 'src="app.js"' in html
 
 
-def test_app_js_wires_local_pdf_worker_and_no_upload_calls() -> None:
+def test_app_js_wires_local_pdf_worker_and_anonymous_counter_only() -> None:
     js = (WEB_DIR / "app.js").read_text(encoding="utf-8")
     assert 'workerSrc = "vendor/pdf.worker.min.js"' in js
-    assert "fetch(" not in js
     assert "XMLHttpRequest" not in js
     assert "navigator.sendBeacon" not in js
+    # Only one fetch call, strictly GET to the anonymous counter endpoint
+    fetch_calls = re.findall(r"\bfetch\(", js)
+    assert len(fetch_calls) == 1
+    assert 'const COUNTER_BASE = "https://abacus.jasoncameron.dev"' in js
+    assert 'method: "GET"' in js

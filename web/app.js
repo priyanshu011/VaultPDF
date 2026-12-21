@@ -15,6 +15,9 @@
   const A4_PT = [595.28, 841.89];
   const LETTER_PT = [612.0, 792.0];
   const PREFS_KEY = "vaultpdf_ui_prefs_v1";
+  const COUNTER_BASE = "https://abacus.jasoncameron.dev";
+  const COUNTER_NS = "priyanshu011-vaultpdf";
+  const VISIT_SESSION_KEY = "vaultpdf_visit_counted_v1";
   const MAX_UNDO = 40;
 
   if (window.pdfjsLib) {
@@ -61,6 +64,8 @@
     stripMetadataToggle: document.getElementById("stripMetadataToggle"),
     imageFitSelect: document.getElementById("imageFitSelect"),
     exportSummary: document.getElementById("exportSummary"),
+    usageVisits: document.getElementById("usageVisits"),
+    usageMerges: document.getElementById("usageMerges"),
     progressWrap: document.getElementById("progressWrap"),
     progressBar: document.getElementById("progressBar"),
     mergeBtn: document.getElementById("mergeBtn"),
@@ -728,6 +733,7 @@
 
       const scrubNote = els.stripMetadataToggle.checked ? " (metadata scrubbed)" : "";
       showSnackbar(`Downloaded ${state.pages.length} page(s) • ${formatBytes(outBytes.length)}${scrubNote}`, 7000);
+      incrementMergeCounter();
     } catch (err) {
       showSnackbar(`Merge failed: ${err && err.message ? err.message : err}`, 7000);
     } finally {
@@ -870,6 +876,55 @@
     }
   });
 
+  async function pingCounter(action, key) {
+    try {
+      const resp = await fetch(`${COUNTER_BASE}/${action}/${COUNTER_NS}/${key}`, {
+        method: "GET",
+        mode: "cors",
+        cache: "no-store",
+      });
+      if (!resp.ok) return null;
+      const data = await resp.json();
+      return typeof data.value === "number" ? data.value : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function formatCount(val) {
+    if (typeof val !== "number") return "—";
+    return val.toLocaleString();
+  }
+
+  async function initUsageCounters() {
+    let alreadyCounted = false;
+    try {
+      alreadyCounted = sessionStorage.getItem(VISIT_SESSION_KEY) === "1";
+    } catch {
+      alreadyCounted = false;
+    }
+
+    const visitAction = alreadyCounted ? "get" : "hit";
+    const [visits, merges] = await Promise.all([
+      pingCounter(visitAction, "visits"),
+      pingCounter("get", "merges"),
+    ]);
+
+    if (!alreadyCounted && visits !== null) {
+      try { sessionStorage.setItem(VISIT_SESSION_KEY, "1"); } catch { /* ignore */ }
+    }
+    if (els.usageVisits) els.usageVisits.textContent = formatCount(visits);
+    if (els.usageMerges) els.usageMerges.textContent = formatCount(merges !== null ? merges : 0);
+  }
+
+  async function incrementMergeCounter() {
+    const merges = await pingCounter("hit", "merges");
+    if (merges !== null && els.usageMerges) {
+      els.usageMerges.textContent = formatCount(merges);
+    }
+  }
+
   applyTheme();
   renderAll();
+  initUsageCounters();
 })();

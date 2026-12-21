@@ -547,6 +547,18 @@ h2 { margin: 0; font-size: 15px; font-weight: 650; }
 }
 .export-spacer { flex: 1; }
 .export-summary { font-size: 14px; font-weight: 650; }
+.usage-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--on-surface-variant);
+  background: var(--surface-low);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+.usage-strip strong { color: var(--on-surface); font-weight: 650; }
+.usage-dot { opacity: 0.55; }
 .progress-wrap {
   height: 6px;
   background: var(--surface-highest);
