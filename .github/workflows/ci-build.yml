@@ -92,7 +92,7 @@ jobs:
 
       - name: Attest Windows build provenance
         if: github.event_name == 'push'
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: VaultPDF-windows-x64.zip
 
