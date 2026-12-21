@@ -1,0 +1,5 @@
+# Require repository owner review for all code, workflows, and vendored assets
+* @priyanshu011
+/.github/** @priyanshu011
+/web/vendor/** @priyanshu011
+/src/vaultpdf/** @priyanshu011

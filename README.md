@@ -1,6 +1,7 @@
 # VaultPDF — Offline Material 3 PDF Merger
 
 [![CI & Build](https://github.com/priyanshu011/VaultPDF/actions/workflows/ci-build.yml/badge.svg)](https://github.com/priyanshu011/VaultPDF/actions/workflows/ci-build.yml)
+[![Security Scan](https://github.com/priyanshu011/VaultPDF/actions/workflows/security.yml/badge.svg)](https://github.com/priyanshu011/VaultPDF/actions/workflows/security.yml)
 [![Try Online](https://img.shields.io/badge/Try%20Online-GitHub%20Pages-6750A4?logo=githubpages&logoColor=white)](https://priyanshu011.github.io/VaultPDF/)
 [![Download Windows Build](https://img.shields.io/badge/Download-Windows%20Build%20(Artifact)-4355B9?logo=windows&logoColor=white)](https://github.com/priyanshu011/VaultPDF/actions/workflows/ci-build.yml?query=branch%3Amain+is%3Asuccess)
 [![Downloads](https://img.shields.io/github/downloads/priyanshu011/VaultPDF/total?label=Downloads&color=4355B9&logo=github)](https://github.com/priyanshu011/VaultPDF/releases)

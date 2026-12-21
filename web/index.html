@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' https://abacus.jasoncameron.dev;"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' https://abacus.jasoncameron.dev; object-src 'none'; base-uri 'none'; form-action 'none';"
   />
+  <meta name="referrer" content="no-referrer" />
   <meta
     name="description"
     content="VaultPDF Web — 100% client-side, privacy-first Material 3 PDF & image merger. Your files never leave your browser."
   />
   <title>VaultPDF — 100% Client-Side Offline PDF Merger</title>
   <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css" integrity="sha384-VjDekgcpOsAj4yD/K7OLCwb1ORW0AYGnQ1fkRF5niuCYrxf3pDgKg6M9Fl31Dy0H" crossorigin="anonymous" />
 </head>
 <body>
   <div class="app-shell">
@@ -258,8 +259,8 @@
     </div>
   </div>
 
-  <script src="vendor/pdf-lib.min.js"></script>
-  <script src="vendor/pdf.min.js"></script>
-  <script src="app.js"></script>
+  <script src="vendor/pdf-lib.min.js" integrity="sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI" crossorigin="anonymous"></script>
+  <script src="vendor/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous"></script>
+  <script src="app.js" integrity="sha384-LhI2kbp1cIKNVdQX3K2l/4ZfECTPswcW3zF7vErdqZ93QZq7FIuXcgWuzJQAqbss" crossorigin="anonymous"></script>
 </body>
 </html>
