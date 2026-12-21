@@ -1,0 +1,11 @@
+# Keep line endings consistent across Windows, macOS, and Linux
+# Critical so SHA-384 Subresource Integrity (SRI) hashes match byte-for-byte on every OS
+* text=auto
+web/** text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.ico binary
+*.png binary
